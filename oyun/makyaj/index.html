@@ -76,7 +76,8 @@ function snd(ad){if(!sesAcik)return;var ac=ADW.sesBaglami();if(!ac)return;var d=
 /* ===== PARCACIK (<=80) ===== */
 var PA=[];for(var pi=0;pi<MAXP;pi++)PA.push({l:0});
 function pEkle(x,y,vx,vy,l,renk,tip,r){for(var i=0;i<MAXP;i++){var p=PA[i];if(p.l<=0){p.x=x;p.y=y;p.vx=vx;p.vy=vy;p.l=l;p.l0=l;p.c=renk;p.t=tip||0;p.r=r||6;return p;}}return null;}
-function pGuncelle(dt){for(var i=0;i<MAXP;i++){var p=PA[i];if(p.l<=0)continue;p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.t===1||p.t===5)p.vy+=300*dt;}}
+function pGuncelle(dt){for(var i=0;i<MAXP;i++){var p=PA[i];if(p.l<=0)continue;p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.t===1||p.t===5)p.vy+=300*dt;if(mod==='final'&&FN.FB.w){var X=finEx();if(p.x>X.x0&&p.x<X.x1&&p.y>X.y0&&p.y<X.y1){var lf=p.x-X.x0<X.x1-p.x;p.x=lf?X.x0-2:X.x1+2;p.vx=(lf?-1:1)*(Math.abs(p.vx)+30);}}}}
+function finEx(){var B=FN.FB;return{x0:B.x+B.w*0.22,x1:B.x+B.w*0.78,y0:B.y-20,y1:B.y+B.h*0.38};}
 function pCiz(c){for(var i=0;i<MAXP;i++){var p=PA[i];if(p.l<=0)continue;c.globalAlpha=Math.max(0,Math.min(1,p.l/p.l0*1.5));c.fillStyle=p.c;
  if(p.t===2){yildizYol(c,p.x,p.y,p.r);c.fill();}else if(p.t===3){kalpYol(c,p.x,p.y,p.r);c.fill();}
  else if(p.t===4){c.strokeStyle=p.c;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,p.r,0,PI2);c.stroke();}
@@ -1043,7 +1044,7 @@ function baloDraw(c){var i,T=SAFE.t,B=SAFE.b,L=SAFE.l,R=SAFE.r;c.drawImage(blBg(
  if(flash>0){c.fillStyle='rgba(255,255,255,'+Math.min(1,flash/0.12)*0.95+')';c.fillRect(0,0,W,H);}}
 /* ===== FINAL ekrani ===== */
 var FN={bg:0,pose:0,pt:0,shot:null,shotT:0,okB:null,tray:[],ph:null,FB:{x:0,y:0,w:0,h:0}},FDR=['balo','tul','deniz','kalp'],FDN={balo:'Ball',tul:'Tulle',deniz:'Sea',kalp:'Heart'};
-function finLay(){var s=64,g=Math.max(2,Math.min(8,(W-342)/4)),L=SAFE.l,R=SAFE.r,T=SAFE.t,B=SAFE.b,n=FDR.length+1,tw=n*s+(n-1)*g,x0=(W-tw)/2,y=H-B-s-28,i;FN.tray=[];NXB=null;ALBB=null;
+function finLay(){var s=64,g=Math.max(2,Math.min(8,(W-346)/4)),L=SAFE.l,R=SAFE.r,T=SAFE.t,B=SAFE.b,n=FDR.length+1,tw=n*s+(n-1)*g,x0=(W-tw)/2,y=H-B-s-28,i;FN.tray=[];NXB=null;ALBB=null;
  for(i=0;i<FDR.length;i++)FN.tray.push({k:'dr',id:FDR[i],x:x0+i*(s+g),y:y,w:s,h:s});FN.tray.push({k:'cr',id:'tac',x:x0+FDR.length*(s+g),y:y,w:s,h:s});
  FN.ph=dikey()?{id:'ph',x:W-R-96,y:y-96,w:80,h:80}:{id:'ph',x:W-R-100,y:Math.max(T+100,H/2-40),w:80,h:80};FN.okB={x:W/2-32,y:H-B-84,w:64,h:64};
  var y0=T+70,y1=y-12,fh=Math.min(y1-y0,(W-L-R-24)*1160/500),fw=fh*500/1160;FN.FB={x:W/2-fw/2,y:y1-fh,w:fw,h:fh};}
