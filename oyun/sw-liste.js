@@ -33,7 +33,8 @@ self.SW_LISTE=[
 "zoo/hayvanlar-1.js",
 "zoo/hayvanlar-2.js",
 "zoo/index.html",
+"zoo/jasmin-kulup.js",
 "zoo/yasam.js",
 "zoo/ziyaretci.js"
 ];
-self.SW_SURUM="20b34a2640";
+self.SW_SURUM="2382c0cccb";
