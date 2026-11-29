@@ -12,6 +12,7 @@ self.SW_LISTE=[
 "ciftlik/ek-gunluk.js",
 "ciftlik/ek-magaza.js",
 "ciftlik/ek-tepki.js",
+"ciftlik/ek-video.js",
 "ciftlik/index.html",
 "ciftlik/mini-oyunlar.js",
 "ciftlik/sahne-ari.js",
@@ -21,8 +22,9 @@ self.SW_LISTE=[
 "ciftlik/sahne-kopek.js",
 "ciftlik/sahne-tavsan.js",
 "ciftlik/sahne-tavuk.js",
+"firlatma/cozucu.js",
 "firlatma/index.html",
 "makyaj/index.html",
 "renk-kutulari/index.html"
 ];
-self.SW_SURUM="9fdf2a60e4";
+self.SW_SURUM="44c47c1411";
