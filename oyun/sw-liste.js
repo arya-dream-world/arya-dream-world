@@ -3,6 +3,7 @@ self.SW_LISTE=[
 "ikon-180.png",
 "ikon-192.png",
 "ikon-512.png",
+"ikon-maskable-512.png",
 "index.html",
 "manifest.webmanifest",
 "ortak.js",
@@ -27,4 +28,4 @@ self.SW_LISTE=[
 "makyaj/index.html",
 "renk-kutulari/index.html"
 ];
-self.SW_SURUM="11933e4946";
+self.SW_SURUM="9d6444c4a7";

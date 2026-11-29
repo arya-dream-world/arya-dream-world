@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Arya's Dream World</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="theme-color" content="#FFF8EC"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Dream World">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="theme-color" content="#FFF8EC"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Dream World">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#A8E6FF;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overscroll-behavior:none;height:100%;overflow:hidden;background:#A8E6FF;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
 #sa{position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 </style></head><body>
@@ -432,7 +432,7 @@ cv.addEventListener('pointerdown',function(e){
  }
 },{passive:false});
 ['gesturestart','gesturechange','dblclick'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();},{passive:false});});
-document.addEventListener('touchend',function(e){var t=Date.now();if(t-(window.__lt||0)<350)e.preventDefault();window.__lt=t;},{passive:false});
+document.addEventListener('touchend',function(e){var t=Date.now(),c=e.changedTouches&&e.changedTouches[0];if(c&&t-(window.__lt||0)<350&&Math.abs(c.clientX-(window.__lx||-999))<30&&Math.abs(c.clientY-(window.__ly||-999))<30)e.preventDefault();window.__lt=t;if(c){window.__lx=c.clientX;window.__ly=c.clientY;}},{passive:false});
 window.addEventListener('resize',resize);window.addEventListener('orientationchange',function(){setTimeout(resize,150);});
 window.addEventListener('pageshow',function(){gidiyor=false;});
 
