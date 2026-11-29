@@ -28,4 +28,4 @@ self.SW_LISTE=[
 "makyaj/index.html",
 "renk-kutulari/index.html"
 ];
-self.SW_SURUM="def29ed2b1";
+self.SW_SURUM="5f96b16fe1";
