@@ -50,6 +50,7 @@
   ciftlik:{bpm:108,kok:196,ak:[0,0,5,7],lead:'square',pad:'triangle',bas:'triangle',perc:0.6,oktav:2},
   firlatma:{bpm:124,kok:220,ak:[0,7,5,10],lead:'sawtooth',pad:'triangle',bas:'sine',perc:0.9,oktav:1},
   makyaj:{bpm:92,kok:329.63,ak:[0,5,9,7],lead:'sine',pad:'sine',bas:'triangle',perc:0.35,oktav:2},
+  zoo:{bpm:112,kok:293.66,ak:[0,4,7,5],lead:'triangle',pad:'sine',bas:'triangle',perc:0.5,oktav:1},
   lobi:{bpm:88,kok:261.63,ak:[0,7,9,5],lead:'triangle',pad:'sine',bas:'sine',perc:0.2,oktav:1}};
  var M={tema:null,calan:false,dans:false,d:0,bus:null,tmr:null,sonra:0,adim:0,motif:[],son:2,danOff:null,gizli:false};
  function hz(k,yari){return k*Math.pow(2,yari/12);}

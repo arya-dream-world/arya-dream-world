@@ -18,7 +18,8 @@ var OYUNLAR=[
  {ad:'Rainbow Fling',yol:'firlatma/index.html',nota:784,resim:'firlat'},
  {ad:'Coloring Fun',yol:'boyama/index.html',nota:659,resim:'boya'},
  {ad:'Happy Farm',yol:'ciftlik/index.html',nota:587,resim:'ciftlik'},
- {ad:'Beauty Salon',yol:'makyaj/index.html',nota:880,resim:'makyaj'}
+ {ad:'Beauty Salon',yol:'makyaj/index.html',nota:880,resim:'makyaj'},
+ {ad:'Zoo',yol:'zoo/index.html',nota:698,resim:'zoo'}
 ];
 var A=window.ADW||{};
 var cv=document.getElementById('c'),c=cv.getContext('2d'),sa=document.getElementById('sa');
@@ -310,6 +311,14 @@ function resimBoya(S,t){
  c.fillStyle='#FFD166';c.beginPath();c.ellipse(0,-u*0.22,u*0.07,u*0.12,0,0,7);c.fill();c.stroke();c.restore();
  yildiz(u*0.8,u*0.2,u*0.08,'#FFD166',0.9);
 }
+function resimZoo(S,t){
+ var u=S,w=Math.sin(t*2)*u*0.01;
+ c.fillStyle='#FFB84D';c.beginPath();c.arc(u*0.5,u*0.55+w,u*0.3,0,7);c.fill();
+ c.fillStyle='#E8892B';c.beginPath();c.arc(u*0.27,u*0.3+w,u*0.1,0,7);c.arc(u*0.73,u*0.3+w,u*0.1,0,7);c.fill();
+ c.fillStyle='#FFE3B3';c.beginPath();c.ellipse(u*0.5,u*0.66+w,u*0.15,u*0.11,0,0,7);c.fill();
+ c.fillStyle=DK;c.beginPath();c.arc(u*0.4,u*0.5+w,u*0.04,0,7);c.arc(u*0.6,u*0.5+w,u*0.04,0,7);c.arc(u*0.5,u*0.62+w,u*0.04,0,7);c.fill();
+ yildiz(u*0.82,u*0.2,u*0.08,'#7BD389',0.9);
+}
 function resimMakyaj(S,t){
  var u=S,i,sw=Math.sin(t*1.8)*u*0.02,bl=(t%3.6)<0.14?0.1:1;
  c.lineJoin='round';c.strokeStyle=DK;c.lineWidth=3;
@@ -354,7 +363,7 @@ function kartCiz(i){
  var S=k.w*0.8;
  c.save();c.translate((k.w-S)/2,k.h*0.08);
  c.fillStyle=['#B8E0FF','#E9D5FF','#FFE3B8','#C9F2C7','#FFD6E7'][i];rr(0,0,S,S,18);c.fill();c.save();c.clip();
- if(o.resim==='kutu')resimKutu(S);else if(o.resim==='boya')resimBoya(S,now);else if(o.resim==='ciftlik')resimCiftlik(S,now);else if(o.resim==='makyaj')resimMakyaj(S,now);else resimFirlat(S,now);
+ if(o.resim==='kutu')resimKutu(S);else if(o.resim==='boya')resimBoya(S,now);else if(o.resim==='ciftlik')resimCiftlik(S,now);else if(o.resim==='makyaj')resimMakyaj(S,now);else if(o.resim==='zoo')resimZoo(S,now);else resimFirlat(S,now);
  c.restore();c.restore();
  // oyna oku (simge)
  var py=k.h*0.08+S+(k.h-(k.h*0.08+S))/2;
