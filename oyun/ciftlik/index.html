@@ -418,7 +418,7 @@ function yikamaYap(id){var Y={x:0,y:0,hx:0,hy:0,drag:null,acc:0,shine:0,drops:[]
   daire(c,x+30,y-26,9,'#fff',K.mavi,2);daire(c,x+20,y-34,6,'#fff',K.mavi,2);};
  return Y;}
 window.CIFTLIK=Object.freeze({
- sahne:function(id,o){SAH[id]=o;},ambar:function(){return AMBAR;},bahceKanca:function(f){BHK=f;},hasatYatak:function(i){var y=G.yatak[i];if(y&&y.st===3){yatakDokun(i);return true;}return false;},bahce:function(){return {gor:!!(G.gor&&G.nivel<=lv&&acik(G)),r:bahceRect(),y:G.yatak};},
+ sahne:function(id,o){SAH[id]=o;},ambar:function(){return AMBAR;},bahceKanca:function(f){BHK=f;},ekYatak:function(i){var y=G.yatak[i];if(y&&y.st===0){yatakDokun(i);return true;}return false;},hasatYatak:function(i){var y=G.yatak[i];if(y&&y.st===3){yatakDokun(i);return true;}return false;},bahce:function(){return {gor:!!(G.gor&&G.nivel<=lv&&acik(G)),r:bahceRect(),y:G.yatak};},
  kalpEkle:function(id,n){var h=hayvanId(id);if(!h)return 0;h.kalp=Math.max(0,Math.min(3,h.kalp+(n|0)));S.kalp[id]=h.kalp;yaz();return h.kalp;},
  kalp:function(id){var h=hayvanId(id);return h?h.kalp:0;},
  urunVer:function(id,n){var h=hayvanId(id);if(h&&n>0)h.bekle.push({t:0.6,n:n|0});},
@@ -462,20 +462,20 @@ window.__dbg=Object.freeze(dbg);
 requestAnimationFrame(kare);
 })();
 </script>
-<script src="sahne-tavsan.js?v=20261129h"></script>
-<script src="sahne-inek.js?v=20261129h"></script>
-<script src="sahne-tavuk.js?v=20261129h"></script>
-<script src="sahne-domuz.js?v=20261129h"></script>
-<script src="sahne-ari.js?v=20261129h"></script>
-<script src="sahne-kopek.js?v=20261129h"></script>
-<script src="sahne-kedi.js?v=20261129h"></script>
-<script src="ek-gunluk.js?v=20261129h"></script>
-<script src="ek-tepki.js?v=20261129h"></script>
-<script src="mini-oyunlar.js?v=20261129h"></script>
-<script src="ek-magaza.js?v=20261129h"></script>
-<script src="ek-bahce.js?v=20261129h"></script>
-<script src="ek-gorsel.js?v=20261129h"></script>
-<script src="ek-video.js?v=20261129h"></script>
+<script src="sahne-tavsan.js?v=20261129i"></script>
+<script src="sahne-inek.js?v=20261129i"></script>
+<script src="sahne-tavuk.js?v=20261129i"></script>
+<script src="sahne-domuz.js?v=20261129i"></script>
+<script src="sahne-ari.js?v=20261129i"></script>
+<script src="sahne-kopek.js?v=20261129i"></script>
+<script src="sahne-kedi.js?v=20261129i"></script>
+<script src="ek-gunluk.js?v=20261129i"></script>
+<script src="ek-tepki.js?v=20261129i"></script>
+<script src="mini-oyunlar.js?v=20261129i"></script>
+<script src="ek-magaza.js?v=20261129i"></script>
+<script src="ek-bahce.js?v=20261129i"></script>
+<script src="ek-gorsel.js?v=20261129i"></script>
+<script src="ek-video.js?v=20261129i"></script>
 <script>
 /* geri oku: #adw-eve sol ustte yazisiz geri oku */
 window.addEventListener('load',function(){

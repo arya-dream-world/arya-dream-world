@@ -97,12 +97,12 @@ function bas(x,y){if(panel===1){if(panelT>0.2){panel=0;}return true;}
  if(panel!==2&&ic(G.hut,x,y,4)){panel=1;panelT=0;ses(6);return true;}
  if(panel!==2&&animalVar(x,y))return false;
  var b=bedBul(x,y);
- if(b>=0){if(info.y[b].st===3&&C.hasatYatak&&C.hasatYatak(b)){ses(6);return true;}if(sel==='tohum')return panel===2;if(uygula(sel,x,y))return true;return panel===2;}
+ if(b>=0){if(info.y[b].st===3&&C.hasatYatak&&C.hasatYatak(b)){ses(6);return true;}if(sel==='tohum'){if(panel===2&&info.y[b].st===0&&C.ekYatak&&C.ekYatak(b)){prev[b]=1;olay();yaz();}return panel===2;}if(uygula(sel,x,y))return true;return panel===2;}
  if(panel!==2&&YEM.indexOf(sel)>=0&&besle(sel,x,y))return true;
  for(var k=0;k<4;k++){var bs=G.bush[k];if(Math.abs(x-bs.x)<=32&&Math.abs(y-bs.y)<=32)return buda(k);}
  return panel===2;}
 function mov(x,y){if(!drag)return;drag.x=x;drag.y=y;if(Math.abs(x-drag.sx)+Math.abs(y-drag.sy)>14)drag.mv=true;}
-function bit(x,y){if(!drag)return;var d=drag;drag=null;if(!d.mv){sel=(sel===d.id&&d.id!=='tohum')?'tohum':d.id;ses(1);return;}sel=d.id;if(d.id!=='tohum'&&!(panel===2&&YEM.indexOf(d.id)>=0))uygula(d.id,x,y);}
+function bit(x,y){if(!drag)return;var d=drag;drag=null;if(!d.mv){sel=(sel===d.id&&d.id!=='tohum')?'tohum':d.id;ses(1);return;}sel=d.id;if(d.id==='tohum'){if(panel===2){var bb=bedBul(x,y);if(bb>=0&&info.y[bb].st===0&&C.ekYatak&&C.ekYatak(bb)){prev[bb]=1;olay();yaz();}}}else if(!(panel===2&&YEM.indexOf(d.id)>=0))uygula(d.id,x,y);}
 function pf(){window.__bahcePanel=(panel===2);}
 function geri(){if(panel){panel=0;pf();return true;}return false;}
 
