@@ -58,10 +58,12 @@ function sayac(){S.sayac++;yaz();if(S.sayac%3===0)mektupCik();}
 C.olayKanca&&C.olayKanca(function(ad){if(ad==='teslim'){say.teslim++;sayac();}});
 function mektupKonum(){if(!MEK)return false;var k=kon(MEK.id);if(!k){MEK=null;return false;}var r=Math.max(32,Math.min(36,k.s*0.24));MEK.r=r;var d=C.durum(),x=k.px-k.s*0.42,y=k.py-k.s*0.5;x=Math.max(r+4,Math.min(d.W-r-4,x));y=Math.max(d.SA.t+r+4,y);MEK.x=x;MEK.y=y;return true;}
 function stickerVer(){try{var a=JSON.parse(localStorage.getItem(SKEY)||'[]');if(!Array.isArray(a))a=[];var e=[],i;for(i=0;i<24;i++)if(a.indexOf(i)<0)e.push(i);if(!e.length)return -1;var n=e[Math.floor(Math.random()*e.length)];a.push(n);localStorage.setItem(SKEY,JSON.stringify(a));return n;}catch(x){return -1;}}
-function mektupAc(){var tur=S.acilan%3;S.acilan++;say.acilan++;yaz();
+function hediyeVer(){try{if(window.__ciftlikHediye)return window.__ciftlikHediye();}catch(e){}return null;}
+function mektupAc(){var tur=S.acilan%3;S.acilan++;say.acilan++;
  if(tur===1){var n=stickerVer();if(n<0)tur=2;}
- if(tur===2){try{if(window.__ciftlikHediye)window.__ciftlikHediye();}catch(e){}}
- if(tur===0){tepki(MEK.id,'sallan',0,1,now());}
+ if(tur===2){hediyeVer();}
+ if(tur===0){S.kalp=(S.kalp|0)+1;hediyeVer();tepki(MEK.id,'sallan',0,1,now());}
+ yaz();
  ODUL={tur:tur,t:0};patla(MEK.x,MEK.y,tur===0?'kalp':'yildiz',8);ses(5);ses(7);ses(9);MEK=null;}
 /* ---- saklanma ---- */
 function saklaDene(T,haric){if(GIZ)return;var g=gorunen().filter(function(x){return x!==haric;});if(g.length<3||Math.random()>0.3)return;GIZ={id:g[Math.floor(Math.random()*g.length)],t0:T+0.3};say.saklan++;}
@@ -105,5 +107,5 @@ function ciz(c,T){var dt=Math.min(0.05,Math.max(0,T-sonYk));sonYk=T;
  /* parcaciklar */
  for(var q=0;q<par.length;q++){var o=par[q];c.globalAlpha=1-o.t/o.d;if(o.tur==='kalp'){kalpYol(c,o.x,o.y,o.r*0.8);c.fillStyle=K.pembe;c.fill();}else{yildizYol(c,o.x,o.y,o.r*0.8);c.fillStyle=K.sari;c.fill();}}c.globalAlpha=1;}
 C.ek({bas:bas,mov:function(){},bit:function(){},ciz:ciz,geri:geri});
-C.ekDbg('tepki',function(){var m=null;if(MEK&&mektupKonum())m={hayvan:MEK.id,x:Math.round(MEK.x),y:Math.round(MEK.y),r:MEK.r};return {son:son?{id:son.id,tur:son.tur}:null,mektup:m,saklanan:GIZ?GIZ.id:null,odul:ODUL?ODUL.tur:null,aktif:Object.keys(R),parcacik:par.length,sayaclar:{teslim:say.teslim,donus:say.donus,tepki:say.tepki,mektup:say.mektup,acilan:say.acilan,saklan:say.saklan,sayac:S.sayac}};});
+C.ekDbg('tepki',function(){var m=null;if(MEK&&mektupKonum())m={hayvan:MEK.id,x:Math.round(MEK.x),y:Math.round(MEK.y),r:MEK.r};return {son:son?{id:son.id,tur:son.tur}:null,mektup:m,saklanan:GIZ?GIZ.id:null,odul:ODUL?ODUL.tur:null,aktif:Object.keys(R),parcacik:par.length,sayaclar:{teslim:say.teslim,donus:say.donus,tepki:say.tepki,mektup:say.mektup,acilan:say.acilan,kalp:S.kalp|0,saklan:say.saklan,sayac:S.sayac}};});
 })();
