@@ -4,7 +4,7 @@
 var C=window.CIFTLIK;if(!C||!C.ek)return;
 var KIT=C.kit,K=KIT.K,elips=KIT.elips,daire=KIT.daire,yuvarlak=KIT.yuvarlak,yildizYol=KIT.yildizYol;
 var KEY='adw.ciftlik.magaza',SKEY='adw.ciftlik.sus';
-var GIFT=[{id:'cilek',e:2},{id:'misir',e:4},{id:'yonca',e:6},{id:'kabak',e:9},{id:'balik',e:12},{id:'kek',e:16},{id:'elma',e:20},{id:'bal',e:25}];
+var GIFT=[{id:'cilek',e:2},{id:'misir',e:4},{id:'yonca',e:6},{id:'kabak',e:9},{id:'balik',e:12},{id:'mama',e:16},{id:'elma',e:20},{id:'tane',e:25}];
 var BGE=[0,3,6,10],DEE=[3,5,8,12],NB=3,RC=['#E9695F','#F7D358','#6EC6FF','#B79CFF'],RC2=['#B04A44','#C9A22A','#3E8FBF','#7F63C9'];
 var PN=['C4','D4','E4','G4','A4','C5','D5','E5','G5','A5'];
 var M={acik:false,tab:0,ac:[],env:{},bg:0,sus:[],bina:0,renk:0,an:null,p:[],R:[],bt:null,top:0,ssay:0,T0:0};
@@ -13,6 +13,7 @@ function ic(r,x,y){return x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h;}
 function oku(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){if(Array.isArray(o.ac))M.ac=o.ac.filter(function(v){return typeof v==='string';});if(o.env&&typeof o.env==='object')for(var k in o.env)M.env[k]=Math.max(0,Math.min(99,o.env[k]|0));M.bg=Math.max(0,Math.min(3,o.bg|0));if(Array.isArray(o.sus))M.sus=o.sus.filter(function(v){return v>=0&&v<4;});M.bina=Math.max(0,Math.min(NB-1,o.bina|0));M.renk=Math.max(0,Math.min(3,o.renk|0));}}catch(e){}}
 function yaz(){try{localStorage.setItem(KEY,JSON.stringify({ac:M.ac,env:M.env,bg:M.bg,sus:M.sus,bina:M.bina,renk:M.renk}));}catch(e){}}
 oku();
+(function(){var h=false,mv={kek:'tane',bal:'elma'};for(var a in mv){if(M.env[a]){M.env[mv[a]]=(M.env[mv[a]]|0)+M.env[a];h=true;}if(a in M.env){delete M.env[a];h=true;}var i=M.ac.indexOf(a);if(i>=0){if(M.ac.indexOf(mv[a])<0)M.ac.push(mv[a]);M.ac.splice(i,1);h=true;}}if(h)yaz();})();
 function susOku(){try{var a=JSON.parse(localStorage.getItem(SKEY)||'[]');return Array.isArray(a)?a.filter(function(v){return typeof v==='number'&&v>=0&&v<24;}):[];}catch(e){return [];}}
 var STK=susOku();
 function yil(){try{return window.__dbg.durum.yildiz|0;}catch(e){return 0;}}
@@ -26,9 +27,9 @@ function ikon(c,id,x,y,s){c.save();c.translate(x,y);c.scale(s/30,s/30);c.lineCap
  else if(id==='yonca'){daire(c,-10,-6,11,'#5FB874',K.koyu,3);daire(c,10,-6,11,'#6BC46D',K.koyu,3);daire(c,0,-18,11,'#6BC46D',K.koyu,3);c.strokeStyle='#3F8F55';c.lineWidth=4;c.beginPath();c.moveTo(0,-6);c.lineTo(2,26);c.stroke();}
  else if(id==='kabak'){elips(c,-11,4,12,18,'#F29A3A',K.koyu,3);elips(c,11,4,12,18,'#F29A3A',K.koyu,3);elips(c,0,4,12,20,'#FFB04E',K.koyu,3);c.strokeStyle='#7A5A2E';c.lineWidth=5;c.beginPath();c.moveTo(0,-15);c.lineTo(3,-26);c.stroke();}
  else if(id==='balik'){c.beginPath();c.moveTo(14,0);c.lineTo(30,-14);c.lineTo(30,14);c.closePath();c.fillStyle='#4F9BE8';c.fill();c.lineWidth=3;c.strokeStyle=K.koyu;c.stroke();elips(c,-4,0,22,14,'#6EC6FF',K.koyu,3);daire(c,-14,-4,3.4,K.koyu);c.beginPath();c.arc(-8,4,5,0.3,2.2);c.stroke();}
- else if(id==='kek'){yuvarlak(c,-24,-4,48,28,8,'#F2C48D',K.koyu,3);yuvarlak(c,-26,-12,52,14,7,'#FFF4E0',K.koyu,3);c.beginPath();c.moveTo(-6,-14);c.lineTo(6,-14);c.lineTo(0,-30);c.closePath();c.fillStyle='#F4A259';c.fill();c.stroke();c.strokeStyle=K.yesil;c.lineWidth=3;c.beginPath();c.moveTo(0,-29);c.lineTo(-3,-34);c.moveTo(0,-29);c.lineTo(3,-34);c.stroke();}
+ else if(id==='mama'){c.beginPath();c.moveTo(-26,-2);c.lineTo(26,-2);c.lineTo(20,26);c.lineTo(-20,26);c.closePath();c.fillStyle='#C9824A';c.fill();c.lineWidth=3;c.strokeStyle=K.koyu;c.stroke();c.beginPath();c.arc(0,-2,26,Math.PI,0);c.closePath();c.fillStyle='#E9A15C';c.fill();c.stroke();daire(c,-12,-12,4.5,'#8A5530');daire(c,0,-18,4.5,'#8A5530');daire(c,12,-12,4.5,'#8A5530');}
  else if(id==='elma'){daire(c,-8,2,16,'#E94B4B',K.koyu,3);daire(c,8,2,16,'#E94B4B',K.koyu,3);c.strokeStyle='#7A5A2E';c.lineWidth=4;c.beginPath();c.moveTo(0,-12);c.lineTo(2,-24);c.stroke();elips(c,10,-20,9,5,'#5FB874',K.koyu,2.5);}
- else{yuvarlak(c,-18,-12,36,36,10,'#FFD34E',K.koyu,3);yuvarlak(c,-21,-20,42,12,4,'#F2E4C9',K.koyu,3);c.fillStyle='#E8A92B';c.beginPath();c.moveTo(-8,-4);c.lineTo(8,-4);c.lineTo(5,6);c.quadraticCurveTo(0,16,-5,6);c.closePath();c.fill();}
+ else{c.strokeStyle='#7A5A2E';c.lineWidth=4;c.beginPath();c.moveTo(0,26);c.lineTo(0,-8);c.stroke();for(var q=0;q<3;q++){elips(c,-9,14-q*12,9,5,'#F7D358',K.koyu,2.5);elips(c,9,14-q*12,9,5,'#F7D358',K.koyu,2.5);}elips(c,0,-16,6,11,'#F7D358',K.koyu,2.5);}
  c.restore();}
 function kutu(c,x,y,s,ac,renk,t,soluk){/* hediye kutusu, merkez x,y, boy s */c.save();c.translate(x,y);if(soluk)c.globalAlpha=0.38;var u=s/2;
  yuvarlak(c,-u*0.8,-u*0.35,u*1.6,u*1.15,8,soluk?K.acikGri:renk,K.koyu,3);
