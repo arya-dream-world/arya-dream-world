@@ -15,6 +15,7 @@ self.SW_LISTE=[
 "ciftlik/ek-magaza.js",
 "ciftlik/ek-tepki.js",
 "ciftlik/ek-video.js",
+"ciftlik/hayvanlar-g3.js",
 "ciftlik/index.html",
 "ciftlik/mini-oyunlar.js",
 "ciftlik/sahne-ari.js",
@@ -39,4 +40,4 @@ self.SW_LISTE=[
 "zoo/yasam.js",
 "zoo/ziyaretci.js"
 ];
-self.SW_SURUM="f90ae984f6";
+self.SW_SURUM="59026ba931";
