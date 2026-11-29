@@ -1,5 +1,6 @@
 self.SW_LISTE=[
 "./",
+"grafik-kit.js",
 "ikon-180.png",
 "ikon-192.png",
 "ikon-512.png",
@@ -32,9 +33,10 @@ self.SW_LISTE=[
 "zoo/cano-mac.js",
 "zoo/hayvanlar-1.js",
 "zoo/hayvanlar-2.js",
+"zoo/hayvanlar-g2.js",
 "zoo/index.html",
 "zoo/jasmin-kulup.js",
 "zoo/yasam.js",
 "zoo/ziyaretci.js"
 ];
-self.SW_SURUM="2382c0cccb";
+self.SW_SURUM="f90ae984f6";
