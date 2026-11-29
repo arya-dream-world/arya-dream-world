@@ -3,10 +3,13 @@
  var A=window.ADW=window.ADW||{};
  function oku(k){try{return localStorage.getItem(k);}catch(e){return null;}}
  function yaz(k,v){try{localStorage.setItem(k,v);}catch(e){}}
- A.sesAcikMi=function(){return oku('adw.ses')!=='0';};
+ A.sesAcikMi=function(){return !A.sessiz&&oku('adw.ses')!=='0';};
  A.sesAyarla=function(a){yaz('adw.ses',a?'1':'0');};
+ A.sessiz=(function(){try{var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||h==='[::1]')return true;
+  if(/[?&]sessiz=1(&|$)/.test(location.search))return true;if(navigator.webdriver===true)return true;}catch(e){}return false;})();
  var AC=null;
  A.sesBaglami=function(){
+  if(A.sessiz)return null;
   if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
   if(AC&&AC.state==='suspended'){try{AC.resume();}catch(e){}}
   return AC;};
