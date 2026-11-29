@@ -40,4 +40,4 @@ self.SW_LISTE=[
 "zoo/yasam.js",
 "zoo/ziyaretci.js"
 ];
-self.SW_SURUM="59026ba931";
+self.SW_SURUM="ae11a2cbdd";
