@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#fff4d6">
 <meta name="apple-mobile-web-app-title" content="Arya's Dream World">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -512,7 +513,7 @@ function resize(){
 }
 window.addEventListener('resize',resize);if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);
 ['dblclick','gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();},{passive:false});});
-document.addEventListener('touchend',function(){ac();},{once:true});window.addEventListener('orientationchange',function(){setTimeout(resize,100);});
+['pointerdown','touchstart','touchend','click'].forEach(function(n){document.addEventListener(n,function(){ac();},{passive:true});});document.addEventListener('visibilitychange',function(){if(!document.hidden&&AC&&AC.state==='suspended'){try{AC.resume();}catch(e){}}});window.addEventListener('orientationchange',function(){setTimeout(resize,100);});
 
 /* ---------- cizim ---------- */
 function mark(k,x,y,r,fs){ctx.save();ctx.translate(x,y);ctx.fillStyle=fs||'rgba(255,255,255,.9)';ctx.beginPath();
