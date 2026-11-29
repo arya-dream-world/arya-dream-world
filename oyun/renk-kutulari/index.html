@@ -74,7 +74,7 @@ lv=firstTodo();
 /* ---------- ses ---------- */
 var AC=null,MG=null,MUS=null,noteI=0,PENTA=[523.25,587.33,659.25,783.99,880,1046.5];
 function ac(){if(!AC){AC=(window.ADW&&ADW.sesBaglami)?ADW.sesBaglami():null;
- if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}}
+ if(!AC&&!(window.ADW&&ADW.sessiz!==undefined?ADW.sessiz:(function(){var h=location.hostname;return h==='localhost'||h==='127.0.0.1'||h==='::1'||h==='[::1]'||/[?&]sessiz=1(&|$)/.test(location.search)||navigator.webdriver===true;})())){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}}
  if(AC&&AC.state==='suspended'){try{AC.resume();}catch(e){}}
  if(AC&&!MG){try{MG=AC.createGain();MG.gain.value=1;MG.connect(AC.destination);}catch(e){}}
  if(AC&&sound&&window.ADW&&ADW.muzik)ADW.muzik.baslat('kutular');
