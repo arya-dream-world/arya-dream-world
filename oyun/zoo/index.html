@@ -101,7 +101,7 @@ function haritaCiz(c,t){var gdt=Math.min(0.05,Math.max(0,(t-gezT)/1000||0));gezT
   var yo=acik&&C.yasamOfs?C.yasamOfs(a.id,t,q,i):null;var g=acik?gezAl(a.id,i):null,gx=0,gy=0,gz=0,gs=1,gr=0;
   if(g){gx=g.x*q.w;gy=g.y*q.w;if(g.d==='yuru'){gz=-Math.abs(Math.sin(g.ph*9))*q.w*0.03;gr=Math.sin(g.ph*9)*0.05;}else if(g.d==='otur'){gy+=q.w*0.04;gs=0.94;}else if(g.d==='esne'){gs=1+Math.sin(g.ph*4)*0.04;}else gz=Math.sin(t*0.003+i)*2;}
   var px=cxx+gx+(yo?yo.dx:0),py=cyy+gy+gz+(yo?yo.dy:0);
-  if(g){c.save();c.translate(px,py);c.scale(g.yon*gs,gs);c.rotate(gr);C.hayvanCiz(c,a.id,0,0,q.w*0.8,'normal');c.restore();}
+  if(g){c.save();c.translate(px,py);c.scale((C.hayvanlarG2&&C.hayvanlarG2.indexOf(a.id)>=0?-g.yon:g.yon)*gs,gs);c.rotate(gr);C.hayvanCiz(c,a.id,0,0,q.w*0.8,g.d==='yuru'?'yuru':'normal');c.restore();}
   else C.hayvanCiz(c,a.id,px,py,q.w*0.8,'normal');
   /* kurdele (yalniz kapali alanda) */
   if(!acik){c.globalAlpha=1;var rb=q.w*0.5;c.fillStyle=K.pembe;c.strokeStyle=K.koyu;c.lineWidth=3;
@@ -142,5 +142,5 @@ dinle('sahne',function(m){var b=document.getElementById('adw-eve');if(b)b.setAtt
 boyut();basla();
 })();
 </script>
-<script src="hayvanlar-1.js"></script><script src="hayvanlar-2.js"></script><script src="bakim.js"></script><script src="yasam.js"></script><script src="ziyaretci.js"></script><script src="cano-kulup.js"></script><script src="jasmin-kulup.js"></script><script src="cano-mac.js"></script>
+<script src="hayvanlar-1.js"></script><script src="hayvanlar-2.js"></script><script src="../grafik-kit.js"></script><script src="hayvanlar-g2.js"></script><script src="bakim.js"></script><script src="yasam.js"></script><script src="ziyaretci.js"></script><script src="cano-kulup.js"></script><script src="jasmin-kulup.js"></script><script src="cano-mac.js"></script>
 </body></html>

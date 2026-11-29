@@ -79,7 +79,7 @@ C.sahne('cano',{
   var sy=0,mod='normal';if(st.anim){mod=st.anim.yeme?'agiz':'mutlu';sy=-Math.abs(Math.sin((now-st.anim.t0)*0.012))*st.hs*0.05;}
   if(st.bitti||st.mutlu){mod='mutlu';sy=-Math.abs(Math.sin(now*0.008))*st.hs*0.06;}
   C.elips(c,st.hx,st.hy+st.hs*0.42,st.hs*0.45,st.hs*0.09,'rgba(0,0,0,0.12)');
-  C.hayvanCiz(c,'cano',st.hx,st.hy+sy,st.hs,mod);giyer(c,giysi,st.hx,st.hy+sy,st.hs);
+  (C.hayvanCizEski||C.hayvanCiz)(c,'cano',st.hx,st.hy+sy,st.hs,mod);giyer(c,giysi,st.hx,st.hy+sy,st.hs);
   for(var k=0;k<3;k++)dp(c,W/2+(k-1)*34,ty+76,11,k<st.yapilan.length?K.sari:K.krem,K.koyu,3);
   var d=Math.min(0.05,dt||0.016);for(var i=st.part.length-1;i>=0;i--){var p=st.part[i];p.t+=d;p.x+=p.vx*d;p.y+=p.vy*d;p.vy+=260*d;if(p.t>p.om){st.part.splice(i,1);continue;}
    c.globalAlpha=Math.max(0,1-p.t/p.om);if(p.tur==='y'){C.yildizYol(c,p.x,p.y,10);c.fillStyle=p.r;c.fill();c.lineWidth=2;c.strokeStyle=K.koyu;c.stroke();}else if(p.tur==='h')dp(c,p.x,p.y,6,p.r,K.koyu,2);else dp(c,p.x,p.y,5,p.r,'#fff',2);c.globalAlpha=1;}

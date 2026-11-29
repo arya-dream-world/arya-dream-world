@@ -36,7 +36,7 @@ function giyCiz(c,id,s){c.save();c.scale(s/100,s/100);c.lineWidth=3;c.lineJoin='
  else if(id==='sapka'||id==='bere'){c.fillStyle=id==='sapka'?YG:BEYAZ;c.beginPath();c.moveTo(-26,-28);c.quadraticCurveTo(0,-62,26,-28);c.closePath();c.fill();c.stroke();C.daire(c,0,-52,5,YG,K.koyu,2);}
  else if(id==='tac'){c.fillStyle=K.sari;c.beginPath();c.moveTo(-20,-30);c.lineTo(-24,-52);c.lineTo(-10,-42);c.lineTo(0,-56);c.lineTo(10,-42);c.lineTo(24,-52);c.lineTo(20,-30);c.closePath();c.fill();c.stroke();}
  c.restore();}
-function canoCiz(c,x,y,s,mod,sy){C.hayvanCiz(c,'cano',x,y+sy,s,mod);if(giysi){c.save();c.translate(x,y+sy);giyCiz(c,giysi,s);c.restore();}}
+function canoCiz(c,x,y,s,mod,sy){(C.hayvanCizEski||C.hayvanCiz)(c,'cano',x,y+sy,s,mod);if(giysi){c.save();c.translate(x,y+sy);giyCiz(c,giysi,s);c.restore();}}
 function dugme(c,r,renk,ad,simge){C.yuvarlak(c,r.x,r.y,r.w,r.h,r.h/2,renk,K.koyu,4);c.fillStyle=renk===YG?BEYAZ:K.koyu;c.font='800 14px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(ad,r.x+r.w/2,r.y+r.h*0.5);}
 function topCiz(c,x,y,r){C.daire(c,x,y,r,BEYAZ,K.koyu,3);c.fillStyle=K.koyu;c.beginPath();for(var i=0;i<5;i++){var a=i*1.2566-1.5708;c.lineTo(x+Math.cos(a)*r*0.4,y+Math.sin(a)*r*0.4);}c.closePath();c.fill();}
 function ciz(c,t,W,H,dt){if(!st)return;if(W!==st.W||H!==st.H)duzen();var now=Date.now(),SA=C.ortam().SA,pen=st.mod==='pen';
