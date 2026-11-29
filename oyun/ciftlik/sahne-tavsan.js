@@ -5,7 +5,7 @@ var Kt=C.kit,K=Kt.K,yuv=Kt.yuvarlak,eli=Kt.elips,dai=Kt.daire,simge=Kt.simge,goz
 var TOPRAK='#B9855A',ISLAK='#7A5230',PARSEL='#9C6B43',HAV='#F4A259';
 var L={W:0,H:0,dpr:1},ST=null,lastT=0,Y=null;
 function hy(a,b){return Math.sqrt(a*a+b*b);}
-function reset(){ST={sp:[],hav:[],food:[],drops:[],drag:null,pull:null,yavru:false,yv:[{p:0,hop:0},{p:0,hop:0}],hop:0,ears:0,eaten:0,tilt:0,ot:0,rf:0,bag:{x:0,y:0},can:{x:0,y:0}};
+function reset(){ST={sp:[],hav:[],food:[],drops:[],drag:null,pull:null,yavru:false,yv:[{p:0,hop:0},{p:0,hop:0}],hop:0,ears:0,eaten:0,want:0,tilt:0,ot:0,rf:0,bag:{x:0,y:0},can:{x:0,y:0}};
  for(var i=0;i<3;i++)ST.sp.push({st:0,su:0,acc:0,mound:0});}
 function spotXY(i){return {x:L.P.x+L.P.w*(i+0.5)/3,y:L.P.y+L.P.h*0.58};}
 function lay(b){
@@ -61,7 +61,7 @@ function tilt0(){return ST.drag&&ST.drag.t==='kova'&&ST.can.y<L.P.y+L.P.h+30&&ST
 function tavsanRect(){var s=L.rs;return {x:L.rx-s*0.55,y:L.ry-s*0.55,w:s*1.1,h:s*1.1};}
 function ici(r,x,y){return x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h;}
 function yavruXY(i){var u=L.bu,p=ST.yv[i].p,hx=u.x,hyy=u.y+u.r*0.5,tx=u.x+(i?36:-62),ty=u.y+u.r*(i?1.15:0.95);var e=p*p*(3-2*p);return {x:hx+(tx-hx)*e,y:hyy+(ty-hyy)*e-Math.sin(e*3.14)*18};}
-function kur(ctx,b){if(!ST)reset();if(!Y)Y=C.yikama('tavsan');lay(b);L.crH={x:L.W*0.5,y:L.d?L.bagH.y-92:L.bagH.y};Y.ev(L.d?L.W*0.5:L.W*0.9,L.d?L.bagH.y-92:L.bagH.y-130);}
+function kur(ctx,b){if(!ST)reset();if(!Y)Y=C.yikama('tavsan');lay(b);L.crH={x:L.d?L.W*0.36:L.W*0.5,y:L.d?L.bagH.y-92:L.bagH.y};Y.ev(L.d?L.W*0.78:L.W*0.9,L.d?L.bagH.y-92:L.bagH.y-130);}
 function cik(){if(ST){ST.drag=null;ST.pull=null;}}
 function bas(x,y){if(!ST||ST.drag||ST.pull||(Y&&Y.aktif()))return;var i,h;if(Y&&Y.bas(x,y))return;
  for(i=ST.hav.length-1;i>=0;i--){h=ST.hav[i];if(h.t>=1&&hy(x-h.x,y-h.y)<=48){ST.drag={t:'havuc',i:i,ox:x-h.x,oy:y-h.y};return;}}
@@ -92,13 +92,13 @@ function birak(x,y){if(!ST)return;if(Y&&Y.aktif()){Y.birak();return;}var d=ST.dr
    if(bi>=0){var s=ST.sp[bi];s.st=1;s.su=0;s.acc=0;s.mound=0;C.ses('C4');var p=spotXY(bi);for(var k=0;k<3&&ST.drops.length<30;k++)ST.drops.push({x:p.x,y:p.y-30,vx:(k-1)*20,vy:0,t:0,col:K.gri});}}}
  else if(d.t==='havuc'){var h=ST.hav[d.i];if(!h)return;var r=tavsanRect();
   if(!(x>=r.x-120&&x<=r.x+r.w+120&&y>=r.y-120&&y<=r.y+r.h+120)){if(h.o){h.bk=0.01;h.sx=h.x;h.sy=h.y;}return;}
-  if(h.o||ST.ot>0){ST.hav.splice(d.i,1);ST.food.push({x:h.x,y:h.y,t:0,k:h.k,o:h.o});if(!h.o)ST.ot=0;}else{ST.rf=0.6;C.ses('C3');}}
+  if(h.o||ST.ot>0){ST.hav.splice(d.i,1);ST.food.push({x:h.x,y:h.y,t:0,k:h.k,o:h.o});if(!h.o)ST.ot=0;}else{ST.rf=0.6;ST.want=2.5;C.ses('C3');}}
 }
 function yedi(k,o){if(o)ST.ot=1;C.ses('A4');ST.ears=1;if(!C.reduce)ST.hop=0.01;if(k){C.kalpEkle('tavsan',1);C.patla(L.rx,L.ry-L.rs*0.4,'kalp',2);return;}ST.eaten++;
  var k=C.kalpEkle('tavsan',1);C.urunVer('tavsan',Math.max(1,k));C.patla(L.rx,L.ry-L.rs*0.4,'kalp',5);
  ST.yavru=true;}
 function ipucu(){if(ST.drag||ST.pull||(Y&&Y.aktif()))return;var i,p;
- for(i=0;i<ST.hav.length;i++)if(ST.hav[i].t>=1){if(ST.hav[i].o||ST.ot>0)C.elIpucu(ST.hav[i].x,ST.hav[i].y,46);else C.elIpucu(L.crH.x,L.crH.y,56);return;}
+ for(i=0;i<ST.hav.length;i++)if(ST.hav[i].t>=1){if(ST.hav[i].o||ST.ot>0){C.elIpucu(ST.hav[i].x,ST.hav[i].y,46);}else C.elIpucu(L.crH.x,L.crH.y,56);return;}
  for(i=0;i<3;i++)if(ST.sp[i].st===4){p=spotXY(i);C.elIpucu(p.x,p.y-L.sr*0.4,52);return;}
  for(i=0;i<3;i++)if(ST.sp[i].st>=1){C.elIpucu(ST.can.x,ST.can.y,54);return;}
  if(ST.eaten>0&&ST.yavru&&!ST.hav.length){C.elIpucu(L.crH.x,L.crH.y,54);return;}
@@ -112,7 +112,7 @@ function ciz(c,t){if(!ST||!(L.W>0))return;var dt=lastT?Math.min(0.05,Math.max(0,
  if(ST.hop>0){ST.hop+=dt/0.9;if(ST.hop>=1)ST.hop=0;}
  for(i=0;i<2;i++){var y=ST.yv[i];if(ST.yavru&&y.p<1)y.p=Math.min(1,y.p+dt/(1.2+i*0.5));if(y.hop>0){y.hop+=dt/0.6;if(y.hop>=1)y.hop=0;}}
  for(i=ST.hav.length-1;i>=0;i--){var hb=ST.hav[i];if(hb.bk){hb.bk+=dt/0.35;var ee=Math.min(1,hb.bk);hb.x=hb.sx+(L.crH.x-hb.sx)*ee;hb.y=hb.sy+(L.crH.y-hb.sy)*ee-Math.sin(ee*3.14)*50;if(hb.bk>=1)ST.hav.splice(i,1);}}
- if(ST.rf>0)ST.rf=Math.max(0,ST.rf-dt);if(ST.ears>0)ST.ears=Math.max(0,ST.ears-dt/1.4);
+ if(ST.rf>0)ST.rf=Math.max(0,ST.rf-dt);if(ST.want>0)ST.want=Math.max(0,ST.want-dt);if(ST.ears>0)ST.ears=Math.max(0,ST.ears-dt/1.4);
  var tg=tilt0();ST.tilt+=(tg-ST.tilt)*Math.min(1,dt*10);
  if(!ST.drag||ST.drag.t!=='tohum'){ST.bag.x+=(L.bagH.x-ST.bag.x)*Math.min(1,dt*9);ST.bag.y+=(L.bagH.y-ST.bag.y)*Math.min(1,dt*9);}
  if(!ST.drag||ST.drag.t!=='kova'){ST.can.x+=(L.canH.x-ST.can.x)*Math.min(1,dt*9);ST.can.y+=(L.canH.y-ST.can.y)*Math.min(1,dt*9);}
@@ -124,11 +124,15 @@ function ciz(c,t){if(!ST||!(L.W>0))return;var dt=lastT?Math.min(0.05,Math.max(0,
  eli(c,L.rx,L.ry+rs*0.46,rs*0.4,rs*0.07,'rgba(0,0,0,.14)');
  c.save();c.translate(L.rx,L.ry+rs*0.5-hopY-bob);if(ST.rf>0&&!C.reduce)c.rotate(Math.sin(ST.rf*34)*0.14*ST.rf/0.6);c.scale(sx,sy);c.drawImage(sp,-rs/2,-rs,rs,rs);c.restore();
  for(i=0;i<3;i++){var s=ST.sp[i];p=spotXY(i);bitki(c,s,p.x,p.y,L.sr*0.95,t,i,ST.pull&&ST.pull.i===i?ST.pull:null);}
- for(i=0;i<ST.hav.length;i++)if(!(ST.drag&&ST.drag.t==='havuc'&&ST.drag.i===i)){var q=ST.hav[i];yemC(c,q.o,q.x,q.y,34);}
+ for(i=0;i<ST.hav.length;i++)if(!(ST.drag&&ST.drag.t==='havuc'&&ST.drag.i===i)){var q=ST.hav[i],wg=(q.t>=1&&!C.reduce)?Math.sin(t*6)*0.12:0;c.save();c.translate(q.x,q.y);c.rotate(wg);yemC(c,q.o,0,0,34);c.restore();}
 crate(c,L.crH.x,L.crH.y);bag(c,ST.bag.x,ST.bag.y);kova(c,ST.can.x,ST.can.y,ST.tilt);
  if(ST.drag&&ST.drag.t==='havuc'&&ST.hav[ST.drag.i]){var dq=ST.hav[ST.drag.i];yemC(c,dq.o,dq.x,dq.y-6,38);}
  for(i=0;i<ST.food.length;i++){var fo=ST.food[i],e2=fo.t*fo.t;yemC(c,fo.o,fo.x+(L.rx+L.rs*0.2-fo.x)*e2,fo.y+(L.ry-fo.y)*e2,34*(1-fo.t*0.6));}
  for(i=0;i<ST.drops.length;i++){var o=ST.drops[i];dai(c,o.x,o.y,o.col===K.mavi?3.5:3,o.col);}
+ var tut=ST.drag&&ST.drag.t==='havuc'&&ST.hav[ST.drag.i]&&(ST.hav[ST.drag.i].o||ST.ot>0);
+ if(tut||ST.want>0){var ay=L.ry-rs*0.95-Math.abs(Math.sin(t*5))*12;c.fillStyle='#fff';c.strokeStyle=K.koyu;c.lineWidth=3;c.beginPath();c.arc(L.rx+rs*0.45,ay-26,32,0,6.283);c.fill();c.stroke();
+  c.fillStyle=K.pembe;c.beginPath();c.moveTo(L.rx,ay+6);c.lineTo(L.rx-12,ay-8);c.lineTo(L.rx+12,ay-8);c.fill();
+  if(tut)yemC(c,ST.hav[ST.drag.i].o,L.rx+rs*0.45,ay-26,30);else otC(c,L.rx+rs*0.45,ay-26,30);}
  if(Y)Y.ciz(c,dt,t,tavsanRect());
  ipucu();
 }
@@ -145,6 +149,6 @@ function dbg(){if(!ST)return {adim:'yok',nesneler:{}};var i,adim='tohum',hazir=f
  for(i=0;i<3;i++){var p=spotXY(i),q=R(p.x-L.sr,p.y-L.sr*1.4,L.sr*2,L.sr*2);q.st=ST.sp[i].st;q.su=ST.sp[i].su;nn.noktalar.push(q);}
  nn.sepet=R(L.crH.x-58,L.crH.y-54,116,108);nn.sunger=Y?R(Y.x-62,Y.y-52,124,104):null;ST.hav.forEach(function(h){if(h.t>=1&&!h.k)nn.havuclar.push(R(h.x-40,h.y-40,80,80));});
  for(i=0;i<2;i++)if(ST.yavru&&ST.yv[i].p>=1){var y=yavruXY(i);nn.yavrular.push(R(y.x-38,y.y-38,76,76));}
- nn.yedi=ST.eaten;nn.otYigini=nn.sepet;nn.otYendi=ST.ot;return {adim:adim,nesneler:nn};}
+ nn.yedi=ST.eaten;nn.istek=ST.want;nn.otYigini=nn.sepet;nn.otYendi=ST.ot;return {adim:adim,nesneler:nn};}
 C.sahne('tavsan',{kur:kur,ciz:ciz,bas:bas,surukle:surukle,birak:birak,cik:cik,dbg:dbg});
 })();

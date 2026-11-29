@@ -12,9 +12,9 @@ function reset(keep){var o=keep?ST:null;
  ST.hid=ST.cy%3;}
 function lay(b){var W=b.W,H=b.H,d=b.dikey;L.W=W;L.H=H;L.d=d;L.T=b.SA.t;L.B=b.SA.b;
  L.yH=H*0.36;L.fy=H*0.33;L.s=Math.min(200,W*0.42,H*0.28);L.ks=Math.min(150,W*0.3);
- L.home={x:W*(d?0.52:0.5),y:H*0.6};L.kn={x:W*(d?0.8:0.84),y:H*0.5};
+ L.home={x:W*(d?0.6:0.5),y:H*0.6};L.kn={x:W*(d?0.8:0.84),y:H*0.5};
  L.bush=[0,1,2].map(function(i){return {x:W*(d?[0.18,0.42,0.66][i]:[0.12,0.3,0.48][i]),y:H*0.47};});
- var by=Math.min(H-L.B-62,d?H*0.9:H*0.86);L.by=by;L.hen={x:W*(d?0.2:0.12),y:H*0.72};L.hs=Math.min(130,W*0.28);
+ var by=Math.min(H-L.B-62,d?H*0.9:H*0.86);L.by=by;L.hen={x:W*(d?0.17:0.12),y:H*(d?0.65:0.72)};L.hs=Math.min(130,W*0.28);
  L.ball0={x:W*(d?0.42:0.38),y:by};L.cup0={x:W*(d?0.14:0.1),y:by};L.sp={x:d?W*0.8:W*0.9,y:by};
  if(!ST.px){ST.px=L.home.x;ST.py=L.home.y;}
  if(!ST.cd||ST.cd.t!=='cup'){ST.cup.x=L.cup0.x;ST.cup.y=L.cup0.y;}
