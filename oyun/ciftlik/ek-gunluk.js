@@ -53,7 +53,7 @@ oku();gunKontrol();
 /* ---------- yerlesim ---------- */
 function spotPoz(d){var D=d.D,xa=D.sepet.x+D.sepet.w+34,xb=D.tezgah.x-34;if(xb-xa<40){xa=d.W*0.4;xb=d.W*0.6;}var n=spotNo(),f=[0.15,0.5,0.85][n%3],row=n<3?0:1;return {x:xa+(xb-xa)*f,y:D.cali.y+(row?4:-40),r:36};}
 function albumBtn(d){var D=d.D;return {x:D.ses.x+D.ses.w+12,y:D.ses.y,w:68,h:68};}
-function washBtn(d){var ik=d.ikon;if(!d.popup||!YIKA[d.popup.id]||!ik.length)return null;var l=ik[ik.length-1],x=l.x+84;if(x+72>d.W-d.SA.r-4)x=ik[0].x-84;return {x:x,y:l.y,w:72,h:72};}
+function washBtn(d){var ik=d.ikon;if(!d.popup||!YIKA[d.popup.id]||!ik.length)return null;var l=ik[ik.length-1],g=ik.length>1?ik[1].x-ik[0].x:84,x=l.x+g;if(x+l.w>d.W-d.SA.r-4)x=ik[0].x-g;return {x:x,y:l.y,w:l.w,h:l.h};}
 function doneBtn(d){return {x:d.D.cali.x-36,y:d.D.cali.y-36,w:72,h:72};}
 function ic(r,x,y,m){m=m||0;return x>=r.x-m&&x<=r.x+r.w+m&&y>=r.y-m&&y<=r.y+r.h+m;}
 /* ---------- durum ---------- */
