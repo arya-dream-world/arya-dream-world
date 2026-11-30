@@ -138,5 +138,5 @@ function dbgOku(){var d=C.durum(),tp=toplam(),o={acik:M.acik,sekme:M.tab,toplam:
   hediyeler:GIFT.map(function(g){return {id:g.id,esik:g.e,durum:M.ac.indexOf(g.id)>=0?'acildi':tp>=g.e?'hazir':'bekliyor'};}),sekmeler:[rc(M.t0),rc(M.t1),rc(M.t2)],kutular:M.R.filter(function(r){return r.tur!=='sekme';}).map(function(r){return {tur:r.tur,i:r.i,x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.w),h:Math.round(r.h)};})};return o;}
 window.__ciftlikHediyeSay=function(id){return M.env[id]|0;};window.__ciftlikHediyeAl=function(id){if((M.env[id]|0)<=0)return false;M.env[id]--;yaz();return true;};
 window.__ciftlikHediye=function(){var g=GIFT[Math.floor(Math.random()*GIFT.length)];M.env[g.id]=(M.env[g.id]|0)+1;yaz();return g.id;};
-C.ek({bas:bas,mov:function(){},bit:function(){},ciz:ciz,geri:geri});C.ekDbg('magaza',dbgOku);if(C.bgKanca)C.bgKanca(bgK);
+C.ekRect&&C.ekRect('magaza',btn);C.ek({bas:bas,mov:function(){},bit:function(){},ciz:ciz,geri:geri});C.ekDbg('magaza',dbgOku);if(C.bgKanca)C.bgKanca(bgK);
 })();

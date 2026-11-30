@@ -51,9 +51,16 @@ function gunKontrol(){var k=gunKey();if(S.gun===k)return;S.gun=k;S.buldu=false;v
 function spotNo(){return hash('yer'+S.gun)%NS;}
 oku();gunKontrol();
 /* ---------- yerlesim ---------- */
-function spotPoz(d){var D=d.D,xa=D.sepet.x+D.sepet.w+34,xb=D.tezgah.x-34;if(xb-xa<40){xa=d.W*0.4;xb=d.W*0.6;}var n=spotNo(),f=[0.15,0.5,0.85][n%3],row=n<3?0:1;return {x:xa+(xb-xa)*f,y:D.cali.y+(row?4:-40),r:36};}
+var spC={k:'',p:null};
+function spotPoz(d){var D=d.D,n0=spotNo(),ca=C.kartlar?C.kartlar():[],key=d.W+'|'+d.H+'|'+d.SA.t+'|'+n0+'|'+ca.map(function(e){var c=e.cell;return Math.round(c.x)+','+Math.round(c.y)+','+Math.round(c.w)+','+Math.round(c.h);}).join(';');
+ if(spC.k===key)return spC.p;
+ var ob=[D.sepet,D.tezgah,D.kavanoz,D.ses,D.ziy,albumBtn(d)],fr=[],x,y,i,ok;for(i=0;i<ca.length;i++)ob.push(ca[i].cell);
+ for(y=D.alan.y+46;y<=d.H-d.SA.b-46;y+=10)for(x=d.SA.l+42;x<=d.W-d.SA.r-42;x+=10){ok=true;for(i=0;i<ob.length;i++){var o=ob[i];if(x+40>o.x-6&&x-40<o.x+o.w+6&&y+44>o.y-6&&y-44<o.y+o.h+6){ok=false;break;}}if(ok)fr.push({x:x,y:y,r:36});}
+ var p=fr.length?fr[hash('yer'+S.gun)%fr.length]:spotPoz0(d);spC.k=key;spC.p=p;return p;}
+function spotPoz0(d){var D=d.D,xa=D.sepet.x+D.sepet.w+34,xb=D.tezgah.x-34;if(xb-xa<40){xa=d.W*0.4;xb=d.W*0.6;}var n=spotNo(),f=[0.15,0.5,0.85][n%3],row=n<3?0:1;return {x:xa+(xb-xa)*f,y:D.cali.y+(row?4:-40),r:36};}
 function albumBtn(d){var D=d.D;return {x:D.ses.x+D.ses.w+12,y:D.ses.y,w:68,h:68};}
 function washBtn(d){var ik=d.ikon;if(!d.popup||!YIKA[d.popup.id]||!ik.length)return null;var l=ik[ik.length-1],g=ik.length>1?ik[1].x-ik[0].x:84,x=l.x+g;if(x+l.w>d.W-d.SA.r-4)x=ik[0].x-g;return {x:x,y:l.y,w:l.w,h:l.h};}
+C.ekRect&&(C.ekRect('album',albumBtn),C.ekRect('spot',function(d){if(rv)return null;var sp=spotPoz(d);return {x:sp.x-40,y:sp.y-44,w:80,h:88};}),C.ekRect('mini',function(d){var D=d.D,m=D.ses.x+D.ses.w+12+80;return m+68>D.kavanoz.x-8?{x:D.ses.x,y:D.ses.y+76,w:68,h:68}:{x:m,y:D.ses.y,w:68,h:68};}));
 function doneBtn(d){return {x:d.D.cali.x-36,y:d.D.cali.y-36,w:72,h:72};}
 function ic(r,x,y,m){m=m||0;return x>=r.x-m&&x<=r.x+r.w+m&&y>=r.y-m&&y<=r.y+r.h+m;}
 /* ---------- durum ---------- */

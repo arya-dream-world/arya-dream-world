@@ -8,7 +8,7 @@ var reduce=!!C.reduce;
 var PAT=[0,2,4,5,4,2,3,1,0,2,4,6,5,4,3,2];
 var iz=[],IZMAX=30,notlar=[],NMAX=16,izSay=0,ucan=0,sq=-9,gecT=-9,gecId=null,gecDir='',acSon=-9,ms=0;
 var P={acik:false,t0:0,tEnd:0,sira:[],hop:{},son:-1,beat:0,odul:false,ring:null,tap:0};
-var BTN={x:0,y:0,w:68,h:68},btnKey='',btnT=-9,lastTes=-1;
+var BTN={x:0,y:0,w:68,h:68},btnKey='',btnT=-9,lastTes=-1;C.ekRect&&C.ekRect('video',function(){return BTN;});
 function nowS(){return performance.now()/1000;}
 function ease(u){u=u<0?0:u>1?1:u;return u*u*(3-2*u);}
 function dur(){try{return C.durum();}catch(e){return null;}}

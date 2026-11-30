@@ -40,7 +40,7 @@ function ciftEtkilesim(T){/* kendiliginden kucuk etkilesim */
  ses(nIdx(sec[0])+2);}
 /* ---- hook: animasyon degerleri ---- */
 function hook(h,T){var id=h.d.id,r=R[id],s=h.s,dy=0,dx=0,rot=0,sx=1,sy=1,giz=false,u;
- if(GIZ&&GIZ.id===id){giz=true;u=Math.min(1,(T-GIZ.t0)/0.4);u=Math.max(0,u);dy=s*0.36*u;rot=Math.sin(T*3)*0.04*u;}
+ if(GIZ&&GIZ.id===id){giz=true;u=Math.min(1,(T-GIZ.t0)/0.4);u=Math.max(0,u);dy=s*0.12*u;rot=Math.sin(T*3)*0.04*u;}
  if(r){u=(T-r.t0)/r.d;if(u>=1){delete R[id];r=null;}else if(u>=0){var m=reduce?0.3:1,e=Math.sin(u*PI),f=1-u;
   if(r.tur==='hop'||r.tur==='sallan'){dy-=Math.abs(Math.sin(u*PI*(r.tur==='hop'?2:3)))*s*0.12*f*m;if(r.tur==='sallan')rot+=Math.sin(u*28)*0.14*f*m;}
   else if(r.tur==='kac'){dx+=r.dir*s*0.55*e*m;dy-=Math.abs(Math.sin(u*PI*3))*s*0.1*m;}
@@ -56,7 +56,10 @@ C.tepkiKanca(hook);
 function mektupCik(){if(MEK||ODUL)return;var g=gorunen();if(!g.length)return;var id=g[Math.floor(Math.random()*g.length)];MEK={id:id,t:0,x:0,y:0,r:34};say.mektup++;}
 function sayac(){S.sayac++;yaz();if(S.sayac%3===0)mektupCik();}
 C.olayKanca&&C.olayKanca(function(ad){if(ad==='teslim'){say.teslim++;sayac();}});
-function mektupKonum(){if(!MEK)return false;var k=kon(MEK.id);if(!k){MEK=null;return false;}var r=Math.max(32,Math.min(36,k.s*0.24));MEK.r=r;var d=C.durum(),x=k.px-k.s*0.42,y=k.py-k.s*0.5;x=Math.max(r+4,Math.min(d.W-r-4,x));y=Math.max(d.SA.t+r+4,y);MEK.x=x;MEK.y=y;return true;}
+function mektupKonum(){if(!MEK)return false;var k=kon(MEK.id);if(!k){MEK=null;return false;}var ce=cellOf(MEK.id),r,d=C.durum(),x,y;if(ce){r=Math.max(24,Math.min(36,k.s*0.24,ce.w*0.2,ce.h*0.3));x=ce.x+r+4;y=ce.y+r+7;}else{r=Math.max(32,Math.min(36,k.s*0.24));x=Math.max(r+4,Math.min(d.W-r-4,k.px-k.s*0.42));y=Math.max(d.SA.t+r+4,k.py-k.s*0.5);}MEK.r=r;MEK.x=x;MEK.y=y;return true;}
+function cellOf(id){try{var a=C.kartlar(),i;for(i=0;i<a.length;i++)if(a[i].id===id)return a[i].cell;}catch(e){}return null;}
+function gizBy(k){var ce=cellOf(GIZ.id),by=k.py+k.s*0.3;if(ce)by=Math.min(by,ce.y+ce.h-k.s*0.21-4);return by;}
+C.ekRect&&(C.ekRect('mektup',function(){if(!MEK||ODUL||!mektupKonum())return null;var r=MEK.r+4;return {x:MEK.x-r,y:MEK.y-r-3,w:2*r,h:2*r+16,ic:MEK.id};}),C.ekRect('cali',function(){if(!GIZ)return null;var k=kon(GIZ.id);if(!k)return null;var by=gizBy(k),s=k.s;return {x:k.px-0.41*s-2,y:by-0.2*s-2,w:0.82*s+4,h:0.41*s+4,ic:GIZ.id};}));
 function stickerVer(){try{var a=JSON.parse(localStorage.getItem(SKEY)||'[]');if(!Array.isArray(a))a=[];var e=[],i;for(i=0;i<24;i++)if(a.indexOf(i)<0)e.push(i);if(!e.length)return -1;var n=e[Math.floor(Math.random()*e.length)];a.push(n);localStorage.setItem(SKEY,JSON.stringify(a));return n;}catch(x){return -1;}}
 function hediyeVer(){try{if(window.__ciftlikHediye)return window.__ciftlikHediye();}catch(e){}return null;}
 function mektupAc(){var tur=S.acilan%3;S.acilan++;say.acilan++;
@@ -88,9 +91,9 @@ function ciz(c,T){var dt=Math.min(0.05,Math.max(0,T-sonYk));sonYk=T;
  if(!gapT){bekP-=dt;if(bekP<=0){bekP=9+Math.random()*7;gorunen();ciftEtkilesim(T);}}
  calisKonum(T,dt);
  /* calilar */
- if(GIZ){var k=kon(GIZ.id);if(k){var u=Math.max(0,Math.min(1,(T-GIZ.t0)/0.4)),by=k.py+k.s*0.1;c.save();c.globalAlpha=Math.min(1,u*2);
-  daire(c,k.px-k.s*0.28,by+k.s*0.12,k.s*0.22,'#4FA866',K.koyu,3);daire(c,k.px+k.s*0.28,by+k.s*0.12,k.s*0.22,'#4FA866',K.koyu,3);daire(c,k.px,by+k.s*0.1,k.s*0.3,'#5FB874',K.koyu,3);
-  daire(c,k.px-k.s*0.1,by,k.s*0.05,'#E9695F');daire(c,k.px+k.s*0.14,by+k.s*0.06,k.s*0.05,'#F7D358');c.restore();}}
+ if(GIZ){var k=kon(GIZ.id);if(k){var u=Math.max(0,Math.min(1,(T-GIZ.t0)/0.4)),by=gizBy(k);c.save();c.globalAlpha=Math.min(1,u*2);
+  daire(c,k.px-k.s*0.26,by+k.s*0.06,k.s*0.15,'#4FA866',K.koyu,3);daire(c,k.px+k.s*0.26,by+k.s*0.06,k.s*0.15,'#4FA866',K.koyu,3);daire(c,k.px,by,k.s*0.2,'#5FB874',K.koyu,3);
+  daire(c,k.px-k.s*0.08,by-k.s*0.06,k.s*0.04,'#E9695F');daire(c,k.px+k.s*0.1,by,k.s*0.04,'#F7D358');c.restore();}}
  /* mektup balonu */
  if(MEK&&mektupKonum()&&!ODUL){MEK.t+=dt;var r=MEK.r,bob=reduce?0:Math.sin(T*3)*3,pu=reduce?1:1+Math.sin(T*5)*0.05,x=MEK.x,y=MEK.y+bob;
   c.save();c.translate(x,y);c.scale(pu,pu);c.beginPath();c.arc(0,0,r,0,6.2832);c.moveTo(-6,r-2);c.lineTo(0,r+10);c.lineTo(6,r-2);c.fillStyle='#FFF3C4';c.fill();c.lineWidth=3;c.strokeStyle=K.koyu;c.stroke();
