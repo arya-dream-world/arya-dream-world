@@ -19,7 +19,8 @@ var OYUNLAR=[
  {ad:'Coloring Fun',yol:'boyama/index.html',nota:659,resim:'boya'},
  {ad:'Happy Farm',yol:'ciftlik/index.html',nota:587,resim:'ciftlik'},
  {ad:'Beauty Salon',yol:'makyaj/index.html',nota:880,resim:'makyaj'},
- {ad:'Zoo',yol:'zoo/z3d-ornek.html',nota:698,resim:'zoo'}
+ {ad:'Zoo',yol:'zoo/z3d-ornek.html',nota:698,resim:'zoo'},
+ {ad:'Hop Little Arya',yol:'hop/index.html',nota:740,resim:'hop'}
 ];
 var A=window.ADW||{};
 var cv=document.getElementById('c'),c=cv.getContext('2d'),sa=document.getElementById('sa');
@@ -55,11 +56,11 @@ function layout(){
   uni.x=(W-uni.s)/2;uni.y=B-uni.s;
   ax=L;aw=R-L;ay=T+logoH+24;ah=uni.y-ay-4;
  }
- var nameH=28;
+ var nameH=land?28:42;
  var nK=OYUNLAR.length,cols=land?nK:(nK>3?2:nK),rows=Math.ceil(nK/cols);
  cw=Math.min((aw-gap*(cols-1))/cols,(ah-(nameH+gap)*rows)/(rows*1.25),250);cw=Math.max(cw,64);ch=cw*1.25;
  var tw=cw*cols+gap*(cols-1),x0=ax+(aw-tw)/2,th=(ch+nameH)*rows+gap*(rows-1),y0=ay+Math.max(0,(ah-th)/2);
- kartlar=OYUNLAR.map(function(o,i){return {x:x0+(i%cols)*(cw+gap),y:y0+Math.floor(i/cols)*(ch+nameH+gap),w:cw,h:ch};});
+ kartlar=OYUNLAR.map(function(o,i){var son=(Math.floor(i/cols)===rows-1)?(nK-(rows-1)*cols):cols;var ofs=(cols-son)*(cw+gap)/2;return {x:x0+ofs+(i%cols)*(cw+gap),y:y0+Math.floor(i/cols)*(ch+nameH+gap),w:cw,h:ch};});
  sesDugme={x:R-64+m*0.0,y:B-64,w:64,h:64};
  if(land){sesDugme.x=R-64;}
  kapi={x:W-56-SA.r,y:SA.t,w:56,h:56};
@@ -319,6 +320,26 @@ function resimZoo(S,t){
  c.fillStyle=DK;c.beginPath();c.arc(u*0.4,u*0.5+w,u*0.04,0,7);c.arc(u*0.6,u*0.5+w,u*0.04,0,7);c.arc(u*0.5,u*0.62+w,u*0.04,0,7);c.fill();
  yildiz(u*0.82,u*0.2,u*0.08,'#7BD389',0.9);
 }
+function resimHop(S,t){
+ var u=S,z=Math.sin(t*2.4),b=Math.abs(z)*u*0.05;
+ c.fillStyle='#7BD389';c.strokeStyle=DK;c.lineWidth=3;rr(-4,u*0.8,u+8,u*0.3,u*0.05);c.fill();c.stroke();
+ c.fillStyle='#5DB872';rr(-4,u*0.8,u+8,u*0.06,u*0.03);c.fill();
+ c.save();c.translate(0,-b);
+ c.fillStyle='#8B5A2B';c.strokeStyle=DK;c.lineWidth=3;
+ c.beginPath();c.ellipse(u*0.5,u*0.62,u*0.17,u*0.19,0,0,7);c.fill();c.stroke();
+ c.beginPath();c.arc(u*0.3,u*0.32,u*0.07,0,7);c.arc(u*0.7,u*0.32,u*0.07,0,7);c.fill();c.stroke();
+ c.beginPath();c.arc(u*0.5,u*0.36,u*0.19,0,7);c.fill();c.stroke();
+ c.fillStyle='#F2C896';c.beginPath();c.arc(u*0.3,u*0.32,u*0.035,0,7);c.arc(u*0.7,u*0.32,u*0.035,0,7);c.fill();
+ c.beginPath();c.ellipse(u*0.5,u*0.41,u*0.12,u*0.09,0,0,7);c.fill();
+ c.fillStyle='#F2C896';c.beginPath();c.ellipse(u*0.5,u*0.66,u*0.1,u*0.12,0,0,7);c.fill();
+ c.fillStyle=DK;c.beginPath();c.arc(u*0.43,u*0.33,u*0.025,0,7);c.arc(u*0.57,u*0.33,u*0.025,0,7);c.fill();
+ c.strokeStyle=DK;c.lineWidth=2.5;c.beginPath();c.arc(u*0.5,u*0.4,u*0.04,0.2,Math.PI-0.2);c.stroke();
+ c.restore();
+ c.save();c.translate(u*0.82,u*0.3+Math.sin(t*2)*u*0.02);c.rotate(0.5);
+ c.fillStyle='#FFD166';c.strokeStyle=DK;c.lineWidth=3;
+ c.beginPath();c.moveTo(-u*0.1,-u*0.05);c.quadraticCurveTo(0,u*0.12,u*0.1,-u*0.08);c.quadraticCurveTo(u*0.02,u*0.03,-u*0.1,-u*0.05);c.fill();c.stroke();
+ c.restore();
+}
 function resimMakyaj(S,t){
  var u=S,i,sw=Math.sin(t*1.8)*u*0.02,bl=(t%3.6)<0.14?0.1:1;
  c.lineJoin='round';c.strokeStyle=DK;c.lineWidth=3;
@@ -362,8 +383,8 @@ function kartCiz(i){
  // resim alani
  var S=k.w*0.8;
  c.save();c.translate((k.w-S)/2,k.h*0.08);
- c.fillStyle=['#B8E0FF','#E9D5FF','#FFE3B8','#C9F2C7','#FFD6E7'][i];rr(0,0,S,S,18);c.fill();c.save();c.clip();
- if(o.resim==='kutu')resimKutu(S);else if(o.resim==='boya')resimBoya(S,now);else if(o.resim==='ciftlik')resimCiftlik(S,now);else if(o.resim==='makyaj')resimMakyaj(S,now);else if(o.resim==='zoo')resimZoo(S,now);else resimFirlat(S,now);
+ c.fillStyle=['#B8E0FF','#E9D5FF','#FFE3B8','#C9F2C7','#FFD6E7','#BDEBFF'][i%6];rr(0,0,S,S,18);c.fill();c.save();c.clip();
+ if(o.resim==='kutu')resimKutu(S);else if(o.resim==='boya')resimBoya(S,now);else if(o.resim==='ciftlik')resimCiftlik(S,now);else if(o.resim==='makyaj')resimMakyaj(S,now);else if(o.resim==='zoo')resimZoo(S,now);else if(o.resim==='hop')resimHop(S,now);else resimFirlat(S,now);
  c.restore();c.restore();
  // oyna oku (simge)
  var py=k.h*0.08+S+(k.h-(k.h*0.08+S))/2;
@@ -371,8 +392,12 @@ function kartCiz(i){
  c.fillStyle=DK;var pr=Math.min(18,k.h*0.07)*0.45;c.beginPath();c.moveTo(k.w/2-pr*0.6,py-pr);c.lineTo(k.w/2+pr,py);c.lineTo(k.w/2-pr*0.6,py+pr);c.closePath();c.fill();
  c.restore();
  // ad
- c.fillStyle=DK;c.font='700 14px system-ui,-apple-system,sans-serif';c.textAlign='center';c.textBaseline='top';
- c.fillText(o.ad,k.x+k.w/2,k.y+k.h+8+Math.max(0,dy));
+ c.fillStyle=DK;c.textAlign='center';c.textBaseline='top';
+ var mw=k.w+16-8,fs=15,ty=k.y+k.h+8+Math.max(0,dy),F=function(){c.font='700 '+fs+'px system-ui,-apple-system,sans-serif';};
+ F();while(c.measureText(o.ad).width>mw&&fs>14){fs--;F();}
+ if(c.measureText(o.ad).width<=mw)c.fillText(o.ad,k.x+k.w/2,ty);
+ else{var sp=o.ad.lastIndexOf(' ',Math.ceil(o.ad.length/2)+2);if(sp<0)sp=o.ad.indexOf(' ');
+  if(sp<0)c.fillText(o.ad,k.x+k.w/2,ty);else{c.fillText(o.ad.slice(0,sp),k.x+k.w/2,ty);c.fillText(o.ad.slice(sp+1),k.x+k.w/2,ty+fs+2);}}
 }
 function baslik(){
  var s=clamp(logo.w/330,0.55,1.25),txt="Arya's Dream World";
